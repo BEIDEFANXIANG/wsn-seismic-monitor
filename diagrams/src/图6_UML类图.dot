@@ -1,0 +1,96 @@
+digraph classdiagram {
+  // 图6 UML 类图
+  graph [rankdir=TB, nodesep=0.34, ranksep=0.26, bgcolor="#FFFFFF",
+         fontname="Microsoft YaHei", pad=0.15, newrank=true];
+  node  [shape=plaintext, fontname="Microsoft YaHei", fontsize=8.5, margin=0];
+  edge  [fontname="Microsoft YaHei", fontsize=8.5, color="#5A7692", arrowsize=0.55,
+         penwidth=1.1, fontcolor="#41536B"];
+
+  SensorNode [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="1.5" color="#8FA3B8">
+      <tr><td bgcolor="#12457A" align="center"><font color="#FFFFFF" point-size="10"><b>SensorNode</b></font><br/><font color="#D6E3F2" point-size="7.5">感知节点</font></td></tr>
+      <tr><td bgcolor="#FFFFFF" align="left">- nodeId : int<br/>- lon, lat : double<br/>- energy : double<br/>- state : NodeState</td></tr>
+      <tr><td bgcolor="#F2F6FB" align="left">+ sample(n) : Signal<br/>+ staLta() : double<br/>+ detectP() : bool<br/>+ upload(pkt) : void</td></tr>
+    </table>>];
+
+  ClusterHead [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="1.5" color="#8FA3B8">
+      <tr><td bgcolor="#0E8A8A" align="center"><font color="#FFFFFF" point-size="10"><b>ClusterHead</b></font><br/><font color="#D5EEEE" point-size="7.5">簇头节点</font></td></tr>
+      <tr><td bgcolor="#FFFFFF" align="left">- members : List&lt;SensorNode&gt;<br/>- chRound : int</td></tr>
+      <tr><td bgcolor="#F2F6FB" align="left">+ elect() : void<br/>+ aggregate(evt) : Packet<br/>+ relay(pkt) : void</td></tr>
+    </table>>];
+
+  SinkNode [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="1.5" color="#8FA3B8">
+      <tr><td bgcolor="#0B3159" align="center"><font color="#FFFFFF" point-size="10"><b>SinkNode</b></font><br/><font color="#CBD8E8" point-size="7.5">汇聚节点</font></td></tr>
+      <tr><td bgcolor="#FFFFFF" align="left">- inbox : Queue&lt;Packet&gt;<br/>- events : List&lt;Event&gt;</td></tr>
+      <tr><td bgcolor="#F2F6FB" align="left">+ receive(pkt) : void<br/>+ associate() : Event<br/>+ estimateOrigin(e) : Origin</td></tr>
+    </table>>];
+
+  EarthquakeEvent [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="1.5" color="#8FA3B8">
+      <tr><td bgcolor="#B3352E" align="center"><font color="#FFFFFF" point-size="10"><b>EarthquakeEvent</b></font><br/><font color="#F6DAD7" point-size="7.5">地震事件</font></td></tr>
+      <tr><td bgcolor="#FFFFFF" align="left">- eventId : String<br/>- time : DateTime<br/>- lon, lat, depth : double<br/>- magnitude : double</td></tr>
+      <tr><td bgcolor="#F2F6FB" align="left">+ priority() : int<br/>+ isWarnable() : bool</td></tr>
+    </table>>];
+
+  FeatureWindow [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="1.5" color="#8FA3B8">
+      <tr><td bgcolor="#12457A" align="center"><font color="#FFFFFF" point-size="10"><b>FeatureWindow</b></font><br/><font color="#D6E3F2" point-size="7.5">特征窗口</font></td></tr>
+      <tr><td bgcolor="#FFFFFF" align="left">- tStart : Date<br/>- freq, maxMag : double<br/>- energy, bValue : double</td></tr>
+      <tr><td bgcolor="#F2F6FB" align="left">+ build(catalog) : Window<br/>+ toVector() : ndarray</td></tr>
+    </table>>];
+
+  EventRepository [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="1.5" color="#8FA3B8">
+      <tr><td bgcolor="#6B7A8F" align="center"><font color="#FFFFFF" point-size="10"><b>EventRepository</b></font><br/><font color="#E4E8EE" point-size="7.5">目录数据访问</font></td></tr>
+      <tr><td bgcolor="#FFFFFF" align="left">- dbPath : String</td></tr>
+      <tr><td bgcolor="#F2F6FB" align="left">+ insert(e) : void<br/>+ query(t0, t1) : List<br/>+ dedupe() : void</td></tr>
+    </table>>];
+
+  LSTMPredictor [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="1.5" color="#8FA3B8">
+      <tr><td bgcolor="#0E8A8A" align="center"><font color="#FFFFFF" point-size="10"><b>LSTMPredictor</b></font><br/><font color="#D5EEEE" point-size="7.5">序列预测模型</font></td></tr>
+      <tr><td bgcolor="#FFFFFF" align="left">- lstm : nn.Module<br/>- seqLen : int</td></tr>
+      <tr><td bgcolor="#F2F6FB" align="left">+ train(X, y) : void<br/>+ predict(x) : Prediction</td></tr>
+    </table>>];
+
+  AutoEncoderDetector [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="1.5" color="#8FA3B8">
+      <tr><td bgcolor="#0E8A8A" align="center"><font color="#FFFFFF" point-size="10"><b>AutoEncoderDetector</b></font><br/><font color="#D5EEEE" point-size="7.5">异常检测模型</font></td></tr>
+      <tr><td bgcolor="#FFFFFF" align="left">- enc, dec : Module<br/>- threshold : double</td></tr>
+      <tr><td bgcolor="#F2F6FB" align="left">+ reconstruct(x) : ndarray<br/>+ isAnomaly(x) : bool</td></tr>
+    </table>>];
+
+  WarningService [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="1.5" color="#8FA3B8">
+      <tr><td bgcolor="#B3352E" align="center"><font color="#FFFFFF" point-size="10"><b>WarningService</b></font><br/><font color="#F6DAD7" point-size="7.5">预警服务</font></td></tr>
+      <tr><td bgcolor="#FFFFFF" align="left">- level : int<br/>- countdown : int</td></tr>
+      <tr><td bgcolor="#F2F6FB" align="left">+ evaluate(e) : Warning<br/>+ publish(w) : void</td></tr>
+    </table>>];
+
+  WebAPI [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="1.5" color="#8FA3B8">
+      <tr><td bgcolor="#2E7D5B" align="center"><font color="#FFFFFF" point-size="10"><b>WebAPI</b></font><br/><font color="#D8EBE1" point-size="7.5">Flask 接口层</font></td></tr>
+      <tr><td bgcolor="#FFFFFF" align="left">- app : Flask</td></tr>
+      <tr><td bgcolor="#F2F6FB" align="left">+ getTopology()<br/>+ getEvents(range)<br/>+ getPredict()<br/>+ pushWarning(ws)</td></tr>
+    </table>>];
+
+  // ---------- 关系 ----------
+  SensorNode -> ClusterHead [dir=back, arrowtail=onormal, arrowhead=none, penwidth=1.2, label=" 继承"];
+  ClusterHead -> SinkNode [label=" 1..*"];
+  SinkNode -> EarthquakeEvent [style=dashed, arrowhead=open, label=" «create»"];
+  EarthquakeEvent -> FeatureWindow [dir=both, arrowtail=odiamond, arrowhead=none, label=""];
+  FeatureWindow -> LSTMPredictor [style=dashed, arrowhead=open, label=" «use»"];
+  FeatureWindow -> AutoEncoderDetector [style=dashed, arrowhead=open, label=" «use»"];
+  LSTMPredictor -> WarningService [style=dashed, arrowhead=open, label=" «use»"];
+  AutoEncoderDetector -> WarningService [style=dashed, arrowhead=open, label=" «use»"];
+  EarthquakeEvent -> EventRepository [label=" 持久化"];
+  WarningService -> WebAPI [label=" 推送"];
+  WebAPI -> EventRepository [label=" 查询"];
+
+  {rank=same; SensorNode; ClusterHead; SinkNode;}
+  {rank=same; EarthquakeEvent; FeatureWindow;}
+  {rank=same; EventRepository; LSTMPredictor; AutoEncoderDetector;}
+  {rank=same; WarningService; WebAPI;}
+}

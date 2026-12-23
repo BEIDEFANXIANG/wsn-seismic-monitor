@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>宜宾 WSN 地震监测预警平台</title>
+<link rel="stylesheet" href="/css/base.css" />
+<link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+<div class="dash">
+  <header class="head">
+    <div class="brand">
+      <div class="logo">WSN</div>
+      <div class="titles">
+        <h1>宜宾市 WSN 地震监测预警平台</h1>
+        <p>无线传感器网络 · LSTM 序列预测 · 自编码器异常检测</p>
+      </div>
+    </div>
+    <div class="head-right">
+      <div class="badge" id="badge-data">数据加载中…</div>
+      <div class="badge" id="badge-model">模型 —</div>
+      <div class="badge conn" id="conn-status"><i></i> 连接中</div>
+      <select class="select" id="event-pick" title="选择用于预警模拟的事件">
+        <option value="">加载中…</option>
+      </select>
+      <button class="btn" id="btn-warn">模拟地震预警</button>
+    </div>
+  </header>
+
+  <section class="panel topo-panel">
+    <div class="panel-head">
+      <h2>节点拓扑与能耗</h2>
+      <span class="sub" id="topo-sub">—</span>
+    </div>
+    <div class="topo-wrap"><div id="topo" class="svghost"></div></div>
+    <div class="energy" id="energy-bars"></div>
+    <div class="legend-row">
+      <span><i class="dot head"></i>簇头</span>
+      <span><i class="dot normal"></i>成员</span>
+      <span><i class="dot low"></i>低电</span>
+      <span><i class="dot sink"></i>Sink</span>
+    </div>
+  </section>
+
+  <section class="panel map-panel">
+    <div class="panel-head">
+      <h2>地震事件空间分布</h2>
+      <span class="sub" id="map-sub">—</span>
+      <button class="btn-mini" id="map-reset" hidden title="回到全时段抽样视图">显示全部</button>
+    </div>
+    <div class="svghost grow" id="map"></div>
+  </section>
+
+  <section class="panel pred-panel">
+    <div class="panel-head">
+      <h2>LSTM 频次预测</h2>
+      <span class="sub" id="pred-sub">—</span>
+    </div>
+    <div class="chart-host grow" id="pred"></div>
+    <div class="metrics" id="pred-metrics"></div>
+  </section>
+
+  <section class="panel mt-panel">
+    <div class="panel-head">
+      <h2>震级—时间（M-T）</h2>
+      <span class="sub" id="mt-sub">—</span>
+    </div>
+    <div class="chart-host grow" id="mt"></div>
+  </section>
+
+  <section class="panel live-panel">
+    <div class="panel-head">
+      <h2>实时监测仿真</h2>
+      <span class="sub" id="live-sub">已停止</span>
+    </div>
+    <div class="live-ctrl">
+      <select class="select select-sm" id="live-scenario" title="回放场景">
+        <option value="catalog_full">全目录 2010—2025</option>
+        <option value="y2019">2019 全年</option>
+        <option value="recent5y">近 5 年</option>
+        <option value="aftershock2019">2019 长宁余震期</option>
+        <option value="recent">目录近 90 天</option>
+      </select>
+      <input type="range" id="live-speed" min="60" max="7200" step="60" value="1800"
+             title="仿真倍速（1 s 真实 = N s 仿真）">
+      <span class="live-speed-val" id="live-speed-val">1800×</span>
+      <button class="btn btn-sm" id="live-toggle">开始</button>
+    </div>
+    <div class="live-clock" id="live-clock">尚未开始</div>
+    <div class="live-feed" id="live-feed">
+      <div class="live-empty">点击「开始」：按场景回放地震 → 节点检测 → 关联定位</div>
+    </div>
+    <div class="live-wave" id="live-wave"></div>
+    <div class="live-stats" id="live-stats"></div>
+  </section>
+
+  <section class="panel anom-panel">
+    <div class="panel-head">
+      <h2>自编码器异常检测</h2>
+      <span class="sub" id="anom-sub">—</span>
+    </div>
+    <div class="chart-host grow" id="anom"></div>
+  </section>
+
+  <section class="panel gr-panel">
+    <div class="panel-head">
+      <h2>G-R 关系</h2>
+      <span class="sub" id="gr-sub">—</span>
+    </div>
+    <div class="chart-host grow" id="gr"></div>
+  </section>
+
+  <footer class="stat-strip" id="stat-strip"></footer>
+</div>
+
+<div class="modal-mask" id="modal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-level" id="modal-level">预警</div>
+      <button class="modal-close" id="modal-close">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+digraph deploy {
+  // 图7 UML 部署图
+  graph [rankdir=TB, nodesep=0.40, ranksep=0.42, bgcolor="#FFFFFF",
+         fontname="Microsoft YaHei", pad=0.16, compound=true];
+  node  [fontname="Microsoft YaHei", fontsize=9.5];
+  edge  [fontname="Microsoft YaHei", fontsize=8.5, color="#5A7692", arrowsize=0.55,
+         penwidth=1.1, fontcolor="#41536B"];
+
+  subgraph cluster_field {
+    label="宜宾市三区七县 · 现场部署";
+    labeljust="l"; fontsize=10.5; fontcolor="#12457A";
+    style="rounded,dashed"; color="#9FB6D0"; penwidth=1.2;
+    margin=12;
+
+    n1 [shape=box3d, style="filled", fillcolor="#EAF2FB", color="#12457A",
+        label="«device»\n感知节点 01\nMEMS 三轴 + MCU\nRF + GPS + 电池"];
+    n2 [shape=box3d, style="filled", fillcolor="#EAF2FB", color="#12457A",
+        label="«device»\n感知节点 02\nMEMS 三轴 + MCU\nRF + GPS + 电池"];
+    n3 [shape=box3d, style="rounded", style="filled,dashed", fillcolor="#F2F5F9",
+        color="#8FA3B8", label="…  40~60 个\n虚拟节点\n（10 km 网格）"];
+  }
+
+  ch [shape=box3d, style="filled", fillcolor="#E3F4F4", color="#0E8A8A",
+      label="«device»\n簇头 CH（按剩余能量轮换）\n簇内单跳聚合 · 簇间多跳转发"];
+
+  sink [shape=box3d, style="filled", fillcolor="#DDE8F4", color="#0B3159",
+        label="«device»\n汇聚节点 Sink\nARM 网关 + 4G 模块\n数据汇聚 · 协议转换 · 定位计算"];
+
+  subgraph cluster_server {
+    label="应用服务器（实验室主机 / 云主机）";
+    labeljust="l"; fontsize=10.5; fontcolor="#12457A";
+    style="rounded,filled"; fillcolor="#F7FAFE"; color="#9FB6D0"; penwidth=1.2;
+    margin=12;
+
+    web [shape=component, style="filled", fillcolor="#E7EEF8", color="#12457A",
+         label="«component»\nFlask Web 服务\nRESTful API + WebSocket"];
+    ml  [shape=component, style="filled", fillcolor="#E3F4F4", color="#0E8A8A",
+         label="«component»\n模型推理服务\nPyTorch LSTM / 自编码器"];
+    db  [shape=cylinder, style="filled", fillcolor="#F2F5F9", color="#6B7A8F",
+         label="«artifact»\nSQLite 目录库\n事件 · 特征 · 结果"];
+  }
+
+  term [shape=box3d, style="filled", fillcolor="#E6F3EC", color="#2E7D5B",
+        label="«device»\n监测终端\n浏览器 · ECharts 大屏"];
+
+  ext [shape=box, style="rounded,dashed,filled", fillcolor="#FFFBEC", color="#C9A227",
+       fontsize=9, label="USGS FDSNWS /\nCENC 目录 API"];
+
+  // ---------- 通信链路 ----------
+  n1 -> ch [label=" 802.15.4 / ZigBee"];
+  n2 -> ch [label=" 802.15.4 / ZigBee"];
+  n3 -> ch [style=dashed, arrowhead=open];
+  ch -> sink [label=" 多跳路由（最小跳数）"];
+  sink -> web [label=" 4G / 以太网 · HTTP"];
+  web -> ml [label=" 推理调用（本地进程）"];
+  web -> db [label=" SQL（本地文件）"];
+  web -> term [label=" HTTP / WebSocket"];
+  ext -> web [style=dashed, label=" HTTPS 增量同步"];
+}

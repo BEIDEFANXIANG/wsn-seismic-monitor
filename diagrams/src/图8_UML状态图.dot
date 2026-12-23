@@ -1,0 +1,38 @@
+digraph state {
+  // 图8 UML 状态图: 感知节点状态机
+  graph [rankdir=TB, nodesep=0.38, ranksep=0.34, bgcolor="#FFFFFF",
+         fontname="Microsoft YaHei", pad=0.16];
+  node  [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=10,
+         margin="0.16,0.08", penwidth=1.25, color="#12457A", fillcolor="#EAF2FB"];
+  edge  [fontname="Microsoft YaHei", fontsize=8.5, color="#5A7692", arrowsize=0.55,
+         penwidth=1.1, fontcolor="#41536B"];
+
+  start [shape=circle, style="filled", fillcolor="#0B3159", color="#0B3159",
+         label="", width=0.20, height=0.20];
+  end   [shape=doublecircle, style="filled", fillcolor="#0B3159", color="#0B3159",
+         label="", width=0.22, height=0.22];
+
+  s0 [label="低功耗监听\n20 Hz 采样 · STA/LTA 检测", fillcolor="#EAF2FB"];
+  s1 [label="P 波触发确认\n窗口能量 / 置信度校验", fillcolor="#FDEFDF", color="#C4701A"];
+  s2 [label="高采样采集\n200 Hz · P 波窗口截取\nGPS 授时 · 到时拾取", fillcolor="#FDEFDF", color="#C4701A"];
+  s3 [label="数据打包与上传\n预警优先队列 · 多跳路由", fillcolor="#E3F4F4", color="#0E8A8A"];
+  s4 [label="本地缓存队列\n等待链路恢复重传", fillcolor="#F2F5F9", color="#6B7A8F"];
+  s5 [label="休眠节能\n定时唤醒 · 心跳保活", fillcolor="#F2F5F9", color="#6B7A8F"];
+  s6 [label="故障 / 离线\n自检失败 · 能量耗尽", fillcolor="#FBEAE8", color="#B3352E"];
+
+  start -> s0 [label=" 上电自检完成"];
+  s0 -> s1 [label=" [R > 阈值]"];
+  s1 -> s2 [label=" 确认地震信号"];
+  s1 -> s0 [label=" [置信度不足] 丢弃", style=dashed];
+  s2 -> s3 [label=" 采集完成"];
+  s3 -> s0 [label=" 上传成功"];
+  s3 -> s4 [label=" [链路失败]"];
+  s4 -> s3 [label=" 重传定时器到时", style=dashed];
+  s4 -> s5 [label=" [缓存满]"];
+  s0 -> s5 [label=" [剩余能量 < 20%]"];
+  s5 -> s0 [label=" 定时唤醒"];
+  s0 -> s6 [label=" [自检异常]"];
+  s6 -> s0 [label=" 远程复位", style=dashed];
+  s6 -> end [label=" 节点报废"];
+  {rank=same; s5; s6;}
+}

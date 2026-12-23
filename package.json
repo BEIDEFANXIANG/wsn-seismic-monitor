@@ -1,0 +1,17 @@
+{
+  "name": "wsn-seismic-monitor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "基于无线传感器网络与深度学习的地震监测预警平台原型（宜宾）",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node server/index.js",
+    "py": "node scripts/run_py.mjs service",
+    "bootstrap": "node scripts/run_py.mjs pipeline --stage auto",
+    "train": "node scripts/run_py.mjs pipeline --stage train --force",
+    "wsn": "node scripts/run_py.mjs pipeline --stage wsn --force",
+    "test:node": "node server/tests/api.test.js",
+    "test:py": "node scripts/run_py.mjs test"
+  }
+}

@@ -1,0 +1,63 @@
+digraph usecase {
+  // 图5 UML 用例图
+  graph [rankdir=LR, nodesep=0.12, ranksep=0.55, bgcolor="#FFFFFF",
+         fontname="Microsoft YaHei", pad=0.16, newrank=true];
+  node  [fontname="Microsoft YaHei", fontsize=9];
+  edge  [fontname="Microsoft YaHei", fontsize=8.5, color="#5A7692", arrowsize=0.5,
+         penwidth=1.0, fontcolor="#41536B"];
+
+  // ---------- 系统边界 ----------
+  subgraph cluster_sys {
+    label="宜宾市 WSN 地震监测预警平台";
+    labeljust="c"; fontsize=11; fontcolor="#12457A";
+    style="rounded,filled"; fillcolor="#F7FAFE"; color="#9FB6D0"; penwidth=1.3;
+    margin=12;
+
+    node [shape=ellipse, style="filled", fillcolor="#EAF2FB", color="#12457A",
+          fontsize=9, margin="0.08,0.03", width=1.95, height=0.46];
+
+    uc8 [label="触发预警模拟演示"];
+    uc6 [label="接收地震预警"];
+    uc2 [label="查看地震事件与 M-T 图"];
+    uc1 [label="查看节点拓扑与在线状态"];
+    uc5 [label="查看异常检测告警"];
+    uc4 [label="查看 LSTM 序列预测"];
+    uc3 [label="查询统计基线 G-R / b 值"];
+    uc9 [label="导出分析报告"];
+    uc7 [label="配置节点与模型参数"];
+    uc0 [label="上报 P 波触发事件"];
+  }
+
+  // ---------- 参与者 ----------
+  node [shape=plaintext];
+  u1 [label=<<table border="0" cellspacing="0" cellpadding="1">
+        <tr><td><img src="../assets/actor.png"/></td></tr>
+        <tr><td align="center"><font point-size="9.5">监测人员</font></td></tr></table>>];
+  u2 [label=<<table border="0" cellspacing="0" cellpadding="1">
+        <tr><td><img src="../assets/actor.png"/></td></tr>
+        <tr><td align="center"><font point-size="9.5">系统管理员</font></td></tr></table>>];
+  dev [label=<<table border="0" cellspacing="0" cellpadding="1">
+        <tr><td><img src="../assets/actor.png"/></td></tr>
+        <tr><td align="center"><font point-size="8.5">«device»</font><br/><font point-size="9.5">传感器节点</font></td></tr></table>>];
+
+  // ---------- 关联 ----------
+  u1 -> uc6 [dir=none]; u1 -> uc2 [dir=none]; u1 -> uc1 [dir=none];
+  u1 -> uc5 [dir=none]; u1 -> uc4 [dir=none]; u1 -> uc3 [dir=none];
+  u1 -> uc9 [dir=none];
+  u2 -> uc7 [dir=none]; u2 -> uc8 [dir=none];
+  dev -> uc0 [dir=none];
+
+  // ---------- 包含关系 (同列, 不参与分层) ----------
+  uc6 -> uc2 [style=dashed, label=" «include»", arrowhead=open, constraint=false];
+
+  uc6 -> uc2 [style=invis, constraint=false];
+  // ---------- 同列顺序 ----------
+  uc2 -> uc1 [style=invis, constraint=false];
+  uc1 -> uc5 [style=invis, constraint=false];
+  uc5 -> uc4 [style=invis, constraint=false];
+  uc4 -> uc3 [style=invis, constraint=false];
+  uc3 -> uc9 [style=invis, constraint=false];
+  uc9 -> uc7 [style=invis, constraint=false];
+  uc7 -> uc0 [style=invis, constraint=false];
+
+}

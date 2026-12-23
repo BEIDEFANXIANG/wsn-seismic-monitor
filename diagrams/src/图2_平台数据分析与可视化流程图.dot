@@ -1,0 +1,48 @@
+digraph analyze {
+  // 图2 平台数据分析与可视化流程图
+  graph [rankdir=TB, nodesep=0.26, ranksep=0.20, splines=ortho, bgcolor="#FFFFFF",
+         fontname="Microsoft YaHei", pad=0.16, newrank=true];
+  node  [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=10.5,
+         margin="0.13,0.065", penwidth=1.25, color="#12457A", fillcolor="#EAF2FB"];
+  edge  [fontname="Microsoft YaHei", fontsize=9.5, color="#5A7692", arrowsize=0.60,
+         penwidth=1.2, fontcolor="#41536B"];
+
+  s [shape=ellipse, style="filled", fillcolor="#0B3159", color="#0B3159",
+     fontcolor="#FFFFFF", label="开始：每日 00:30 定时任务", width=2.4, height=0.46, fontsize=10];
+
+  a [label="读取目录与特征库\n双源去重 · 震级统一 · Mc 完整性检验", width=3.0];
+  b [label="滑动窗口特征构建\n7 天窗口 · 1 天步长 · F 维向量", width=2.6];
+
+  bx [label="统计地震学基线\nG-R 关系 · b 值 · 大森定律", fillcolor="#E7EEF8", width=2.2];
+  lx [label="LSTM 序列预测\n未来窗频次 / 最大震级", fillcolor="#E3F4F4", color="#0E8A8A", width=2.1];
+  ax [label="自编码器异常检测\n重构误差序列", fillcolor="#E3F4F4", color="#0E8A8A", width=1.9];
+
+  d [shape=diamond, style="filled", fillcolor="#FDEFDF", color="#C4701A",
+     label="重构误差\n> 阈值?", height=0.82, width=1.45, fontsize=10];
+
+  y [label="标记异常时段\n震群增强 / 可疑前兆", fillcolor="#FBEAE8", color="#B3352E", width=2.0];
+  z [label="结果入库与缓存\n基线参数 · 预测值 · 异常标记", width=2.9];
+  f [label="Web 大屏可视化\n预测曲线 · 异常告警 · b 值面板", fillcolor="#E7EEF8", width=2.7];
+  g [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#2E7D5B",
+     fontcolor="#2E7D5B", label="值班人员研判 / 导出报告", width=2.5, height=0.44, fontsize=10];
+
+  src [shape=note, style="filled", fillcolor="#FFFBEC", color="#C9A227", fontsize=9,
+       label="USGS FDSNWS /\nCENC 目录 API\n（离线增量拉取）"];
+
+  s -> a -> b;
+  b -> bx;
+  b -> lx;
+  b -> ax;
+  ax -> d;
+  d -> y [label=" 是"];
+  d -> z [label=" 否"];
+  y -> z;
+  bx -> z;
+  lx -> z;
+  z -> f -> g;
+  src -> a [style=dashed, label=" 目录数据"];
+
+  {rank=same; bx; lx; ax;}
+  bx -> lx [style=invis, constraint=false];
+  lx -> ax [style=invis, constraint=false];
+}

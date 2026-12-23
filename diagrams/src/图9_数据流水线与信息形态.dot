@@ -1,0 +1,26 @@
+digraph pipeline {
+  // 图9 数据流水线与信息形态转换
+  graph [rankdir=TB, nodesep=0.34, ranksep=0.26, splines=ortho, bgcolor="#FFFFFF",
+         fontname="Microsoft YaHei", pad=0.16];
+  node  [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=9.5,
+         margin="0.16,0.075", penwidth=1.25, color="#12457A", fillcolor="#EAF2FB", width=3.5];
+  edge  [fontname="Microsoft YaHei", fontsize=8.5, color="#5A7692", arrowsize=0.6,
+         penwidth=1.15, fontcolor="#41536B"];
+
+  s [shape=ellipse, style="filled", fillcolor="#0B3159", color="#0B3159", fontcolor="#FFFFFF",
+     label="研究区与时段约定\n103.5–105.5°E · 27.5–29.5°N · 2010—2025 · M≥2.0",
+     fontsize=9, width=4.4, height=0.6];
+
+  a [label="① 合成目录（模拟生成）\n2997 条事件 · M 2.0–6.0 · M≥4 共 65 条\n→ data/catalog.csv、events 表",
+     fillcolor="#FDEFDF", color="#C4701A", width=4.6];
+  b [label="② 统计基线\nMc=2.17（最大曲率）· b=0.847（Aki–Utsu）\nG-R 拟合 b=0.925 · R²=0.995\n→ stats_cache",
+     width=4.2];
+  c [label="③ 特征矩阵\n7 天窗 / 1 天步长 → 5821 个窗口 × 8 维\n→ features 表", width=4.2];
+  d [label="④ 序列样本\n14 个窗口 × 8 维 = 98 天历史\n标准样本 ≈ 5800 × 14 × 8", width=4.2];
+  e [label="⑤ 模型输出\nLSTM：未来窗频次 / 最大震级\n自编码器：重构误差 + 异常标记\n→ predictions、anomaly_scores",
+     fillcolor="#E3F4F4", color="#0E8A8A", width=4.4];
+  f [label="⑥ 服务与呈现\nREST/JSON → SVG 大屏（7 个面板）\nSSE 推送预警弹窗",
+     fillcolor="#E7EEF8", color="#12457A", width=4.0];
+
+  s -> a -> b -> c -> d -> e -> f;
+}

@@ -1,0 +1,174 @@
+{
+  "version": "lstm2-64-32/ae-16-8@202612091540",
+  "trained_at": "2026-12-09T15:40:56",
+  "samples": {
+    "train": 4060,
+    "val": 873,
+    "test": 874
+  },
+  "lstm": {
+    "count": {
+      "rmse": 1.5478,
+      "mae": 1.2248,
+      "bias": 0.4847,
+      "r2": -0.1318
+    },
+    "max_mag": {
+      "rmse": 1.1894,
+      "mae": 0.8467,
+      "bias": 0.0197,
+      "r2": -0.0186
+    }
+  },
+  "naive": {
+    "count": {
+      "rmse": 2.1211,
+      "mae": 1.6224,
+      "bias": -0.0069,
+      "r2": -1.1253
+    },
+    "max_mag": {
+      "rmse": 1.6629,
+      "mae": 1.2292,
+      "bias": -0.0072,
+      "r2": -0.9913
+    }
+  },
+  "baseline_mean": {
+    "count": {
+      "rmse": 1.4834,
+      "mae": 1.2204,
+      "bias": -0.2891,
+      "r2": -0.0395
+    },
+    "max_mag": {
+      "rmse": 1.1785,
+      "mae": 0.8351,
+      "bias": 0.0098,
+      "r2": -0.0001
+    }
+  },
+  "improvement_pct": {
+    "count": 27.03,
+    "max_mag": 28.47
+  },
+  "improvement_vs_mean_pct": {
+    "count": -4.34,
+    "max_mag": -0.92
+  },
+  "mc": 2.17,
+  "feature_version": "freq-max_mag-mean_mag-log_energy-b_value-gap_days-n_ge3-std_mag|mc=2.170|win=7|hor=7",
+  "feature_names": [
+    "freq",
+    "max_mag",
+    "mean_mag",
+    "log_energy",
+    "b_value",
+    "gap_days",
+    "n_ge3",
+    "std_mag"
+  ],
+  "labels": "proxy_label(主震后30天)",
+  "windows": {
+    "total": 5821,
+    "train": 4074,
+    "val": 873,
+    "test": 874
+  },
+  "ae": {
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "n": 874,
+    "flag_rate": 0.0,
+    "label_positive": 0,
+    "threshold": 0.437279,
+    "threshold_pct": 99.7,
+    "smooth_k": 5,
+    "smooth": "causal",
+    "train_flag_rate": 0.0032,
+    "all_flag_rate": 0.0065,
+    "label_kind": "proxy_label",
+    "label_rule": "主震后 30 天（规则生成，非人工标注）",
+    "splits": {
+      "train": {
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "tp": 0,
+        "fp": 26,
+        "fn": 0,
+        "n": 4074,
+        "flag_rate": 0.0064,
+        "label_positive": 0
+      },
+      "val": {
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "tp": 0,
+        "fp": 12,
+        "fn": 0,
+        "n": 873,
+        "flag_rate": 0.0137,
+        "label_positive": 0
+      },
+      "test": {
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "n": 874,
+        "flag_rate": 0.0,
+        "label_positive": 0
+      }
+    },
+    "threshold_sensitivity": {
+      "95.0": 0.002147,
+      "97.5": 0.003207,
+      "99.0": 0.008389,
+      "99.5": 0.028145,
+      "99.7": 0.437279
+    },
+    "sensitivity_flags": {
+      "95.0": 0.056,
+      "97.5": 0.0316,
+      "99.0": 0.0122,
+      "99.5": 0.0079,
+      "99.7": 0.0065
+    }
+  },
+  "history_tail": [
+    {
+      "epoch": 15,
+      "train": 0.799557,
+      "val": 0.959623
+    },
+    {
+      "epoch": 16,
+      "train": 0.790358,
+      "val": 0.947602
+    },
+    {
+      "epoch": 17,
+      "train": 0.779896,
+      "val": 0.984192
+    },
+    {
+      "epoch": 18,
+      "train": 0.767645,
+      "val": 0.9885
+    },
+    {
+      "epoch": 19,
+      "train": 0.756993,
+      "val": 1.0028
+    }
+  ],
+  "seconds": 19.0
+}

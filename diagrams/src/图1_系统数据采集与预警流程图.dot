@@ -1,0 +1,37 @@
+digraph sysflow {
+  // 图1 系统数据采集与预警流程图
+  graph [rankdir=TB, nodesep=0.30, ranksep=0.20, splines=ortho, bgcolor="#FFFFFF",
+         fontname="Microsoft YaHei", pad=0.16, newrank=true];
+  node  [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=10.5,
+         margin="0.13,0.065", penwidth=1.25, color="#12457A", fillcolor="#EAF2FB"];
+  edge  [fontname="Microsoft YaHei", fontsize=9.5, color="#5A7692", arrowsize=0.60,
+         penwidth=1.2, fontcolor="#41536B"];
+
+  s  [shape=ellipse, style="filled", fillcolor="#0B3159", color="#0B3159",
+      fontcolor="#FFFFFF", label="开始：传感器节点上电入网", width=2.5, height=0.46, fontsize=10];
+
+  n1 [label="节点低功耗监听\n20 Hz 采样 · STA/LTA 短长时窗检测", width=2.6];
+  d1 [shape=diamond, style="filled", fillcolor="#FDEFDF", color="#C4701A",
+      label="R > 触发阈值?", height=0.72, width=1.65, fontsize=10];
+  n3 [label="切换 200 Hz 高采样 · GPS 授时\nP 波到时拾取 · 打包事件报文", width=2.9,
+      fillcolor="#FDEFDF", color="#C4701A"];
+  n5 [label="簇头多跳上传 → 汇聚节点 Sink\n多台关联定位：震中 · 震级 · 深度", width=2.9,
+      fillcolor="#E3F4F4", color="#0E8A8A"];
+  d2 [shape=diamond, style="filled", fillcolor="#FDEFDF", color="#C4701A",
+      label="满足预警\n发布条件?", height=0.92, width=1.75, fontsize=10];
+  n6 [label="预警发布\n大屏弹窗 · WebSocket\n短信 / 客户端告警", width=2.3,
+      fillcolor="#FBEAE8", color="#B3352E"];
+  n7 [label="事件入库\nSQLite 地震目录\n窗口特征库", width=2.1];
+  e  [shape=ellipse, style="filled", fillcolor="#0B3159", color="#0B3159",
+      fontcolor="#FFFFFF", label="转入数据分析流程（见图 2）", width=2.7, height=0.46, fontsize=10];
+
+  s -> n1 -> d1;
+  d1 -> n3 [label=" 是"];
+  d1 -> n1 [label=" 否", style=dashed];
+  n3 -> n5 -> d2;
+  d2 -> n6 [label=" 是"];
+  d2 -> n7 [label=" 否"];
+  n6 -> n7 [style=dashed, label=" 同步记录"];
+  n7 -> e;
+  {rank=same; n6; n7;}
+}

@@ -1,0 +1,32 @@
+# 运行时状态
+dev.json
+runtime.json
+dev.lock
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# SQLite 运行期附属文件与备份
+data/app.db-shm
+data/app.db-wal
+data/*.backup
+data/*.synthetic-backup
+data/models/*.synthetic-backup.json
+
+# 实验输出（可由 py/experiments.py 重新生成）
+data/experiments.json
+
+# 课程/答辩材料（不随代码仓库分发）
+docs/
+
+# 一次性生成/修订脚本
+scripts/_*.py
+scripts/gen_course_ppt.py
+scripts/update_course_ppt*.py
+scripts/gen_ppt.py
+scripts/gen_demo_script_doc.py
+scripts/gen_diagram_docx.py
+scripts/gen_workflow_doc.py
+scripts/gen_three_pdf.py
+scripts/check_three_pdf.py
